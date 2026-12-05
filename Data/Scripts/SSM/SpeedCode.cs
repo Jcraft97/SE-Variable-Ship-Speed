@@ -23,7 +23,7 @@ namespace ShipSpeedMod
     public partial class SpeedCommand : MySessionComponentBase
     {
         private const string SpeedSettingsFile = "SpeedSettings.xml";
-        private static float storedSpeed = 100f;
+        private static float storedSpeed = 100f; // Default speed limit in m/s
 
         public override void LoadData()
         {
@@ -44,7 +44,6 @@ namespace ShipSpeedMod
 
         private void OnMessageEnteredSender(ulong sender, string Messagetext, ref bool sendToOthers)// The message entered event handler and what in contains that we are using
         {
-            Utilities.Log("Chat command received text=" + Messagetext);// allows us to see what is being sent in the chat command for debugging purposes
             
             if (!Messagetext.StartsWith("/speed ", StringComparison.OrdinalIgnoreCase))
             {
